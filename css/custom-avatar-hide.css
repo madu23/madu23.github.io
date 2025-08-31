@@ -1,0 +1,35 @@
+/* Custom CSS to hide Avatar on Home page only */
+.avatar.hide-on-home {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-100%);
+  transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.avatar.show-on-other-pages {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+/* Adjust content padding when avatar is hidden on mobile/tablet */
+@media only screen and (max-width: 991px) {
+  .content.avatar-hidden {
+    padding-left: 0;
+  }
+}
+
+/* Adjust content padding when avatar is hidden on desktop */
+@media only screen and (min-width: 992px) {
+  .content.avatar-hidden {
+    padding-left: 0;
+  }
+}
+
+/* Adjust header width when avatar is hidden */
+@media only screen and (min-width: 992px) {
+  .header.avatar-hidden {
+    width: 100%;
+  }
+}

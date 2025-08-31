@@ -1,0 +1,115 @@
+/* About Me Image Blending Styles */
+.about-me-image {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 40%;
+  height: 100vh;
+  background-image: url('../img/backgrounds/about-me.png');
+  background-position: center right;
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.25;
+  mix-blend-mode: multiply;
+  transition: opacity 0.3s ease-in-out, mix-blend-mode 0.3s ease-in-out;
+}
+
+/* Light mode blending */
+@media (prefers-color-scheme: light) {
+  .about-me-image {
+    mix-blend-mode: multiply;
+    opacity: 0.5;
+  }
+  
+  #portfolio:target ~ .about-me-image,
+  #about:target ~ .about-me-image,
+  #resume:target ~ .about-me-image,
+  #contact:target ~ .about-me-image {
+    opacity: 0;
+  }
+}
+
+/* Dark mode blending */
+@media (prefers-color-scheme: dark) {
+  .about-me-image {
+    mix-blend-mode: screen;
+    opacity: 0.4;
+  }
+  
+  #portfolio:target ~ .about-me-image,
+  #about:target ~ .about-me-image,
+  #resume:target ~ .about-me-image,
+  #contact:target ~ .about-me-image {
+    opacity: 0;
+  }
+}
+
+/* Manual theme switching support */
+[color-scheme="light"] .about-me-image {
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+}
+
+[color-scheme="light"] #portfolio:target ~ .about-me-image,
+[color-scheme="light"] #about:target ~ .about-me-image,
+[color-scheme="light"] #resume:target ~ .about-me-image,
+[color-scheme="light"] #contact:target ~ .about-me-image {
+  opacity: 0;
+}
+
+[color-scheme="dark"] .about-me-image {
+  mix-blend-mode: screen;
+  opacity: 0.6;
+}
+
+[color-scheme="dark"] #portfolio:target ~ .about-me-image,
+[color-scheme="dark"] #about:target ~ .about-me-image,
+[color-scheme="dark"] #resume:target ~ .about-me-image,
+[color-scheme="dark"] #contact:target ~ .about-me-image {
+  opacity: 0;
+}
+
+/* Responsive adjustments */
+@media only screen and (max-width: 991px) {
+  .about-me-image {
+    width: 60%;
+    opacity: 0.3;
+  }
+  
+  #portfolio:target ~ .about-me-image,
+  #about:target ~ .about-me-image,
+  #resume:target ~ .about-me-image,
+  #contact:target ~ .about-me-image {
+    opacity: 0;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .about-me-image {
+    width: 70%;
+    opacity: 0.25;
+  }
+  
+  #portfolio:target ~ .about-me-image,
+  #about:target ~ .about-me-image,
+  #resume:target ~ .about-me-image,
+  #contact:target ~ .about-me-image {
+    opacity: 0;
+  }
+}
+
+/* Ensure image doesn't interfere with content interaction */
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+.header {
+  z-index: 12;
+}
+
+.avatar {
+  z-index: 10;
+}
